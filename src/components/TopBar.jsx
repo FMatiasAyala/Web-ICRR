@@ -44,14 +44,14 @@ const redes = [
   },
 ]
 
-/* ===== Colores — CAMPAÑA OCTUBRE ROSA (activo) ===== */
+/* ===== Colores — CAMPAÑA OCTUBRE ROSA (activo) ===== 
 const barBg = "bg-[#FF4D94]"
 const iconHover = "hover:text-[#FF4D94]"
-
-/* ===== Colores — ORIGINALES (descomentar al terminar la campaña y comentar el bloque de arriba) =====
+*/
+/* ===== Colores — ORIGINALES (descomentar al terminar la campaña y comentar el bloque de arriba) =====*/
 const barBg = "bg-[#0B2CF5]"
 const iconHover = "hover:text-[#0B2CF5]"
-*/
+
 
 /* ícono de pin de ubicación */
 const PinIcon = () => (

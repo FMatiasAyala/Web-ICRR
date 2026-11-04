@@ -4,7 +4,7 @@ import TopBar from "./TopBar"
 
 const base = "inline-flex items-center font-black transition px-2 py-1.5 rounded-md text-[15px] tracking-tight"
 
-/* ===== Colores — CAMPAÑA OCTUBRE ROSA (activo) ===== */
+/* ===== Colores — CAMPAÑA OCTUBRE ROSA (activo) ===== 
 const active = "text-[#FF4D94] border-b-2 border-[#FF4D94]"
 const inactive = "text-[#FF4D94] hover:opacity-75 hover:border-b-2 hover:border-[#FF4D94]"
 const portalBtn = "bg-[#FF4D94] hover:bg-[#E0337A] shadow-[0_4px_14px_rgb(255,77,148,0.3)] hover:shadow-[0_6px_20px_rgb(255,77,148,0.4)]"
@@ -12,8 +12,8 @@ const dropdownLink = "hover:bg-[#FFF0F6] hover:text-[#FF4D94]"
 const brandText = "text-[#FF4D94]"
 const brandHover = "hover:text-[#FF4D94]"
 const mobileActive = "bg-[#FFF0F6] text-[#FF4D94]"
-
-/* ===== Colores — ORIGINALES (descomentar al terminar la campaña y comentar el bloque de arriba) =====
+*/
+/* ===== Colores — ORIGINALES (descomentar al terminar la campaña y comentar el bloque de arriba) =====*/
 const active = "text-[#0B2CF5] border-b-2 border-[#0B2CF5]"
 const inactive = "text-[#0B2CF5] hover:opacity-75 hover:border-b-2 hover:border-[#0B2CF5]"
 const portalBtn = "bg-[#0B2CF5] hover:bg-[#0820bb] shadow-[0_4px_14px_rgb(11,44,245,0.3)] hover:shadow-[0_6px_20px_rgb(11,44,245,0.4)]"
@@ -21,7 +21,7 @@ const dropdownLink = "hover:bg-[#F4F6FB] hover:text-[#0B2CF5]"
 const brandText = "text-[#0B2CF5]"
 const brandHover = "hover:text-[#0B2CF5]"
 const mobileActive = "bg-[#F4F6FB] text-[#0B2CF5]"
-*/
+
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)

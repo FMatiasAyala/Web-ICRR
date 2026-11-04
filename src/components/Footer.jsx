@@ -1,18 +1,18 @@
 
-import { Phone, MapPin, Mail } from "lucide-react"
+import { MapPin, Mail } from "lucide-react"
 import { Link } from "react-router-dom"
 import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa"
 
-/* ===== Colores — CAMPAÑA OCTUBRE ROSA (activo) ===== */
+/* ===== Colores — CAMPAÑA OCTUBRE ROSA (activo) ===== 
 const footerBg = "bg-[#FF4D94]"
 const brandHoverText = "hover:text-[#FF4D94]"
 const portalBtn = "text-[#FF4D94] hover:bg-pink-50"
-
-/* ===== Colores — ORIGINALES (descomentar al terminar la campaña y comentar el bloque de arriba) =====
+*/
+/* ===== Colores — ORIGINALES (descomentar al terminar la campaña y comentar el bloque de arriba) =====*/
 const footerBg = "bg-[#0B2CF5]"
 const brandHoverText = "hover:text-[#0B2CF5]"
 const portalBtn = "text-[#0B2CF5] hover:bg-blue-50"
-*/
+
 
 export default function Footer() {
   return (
