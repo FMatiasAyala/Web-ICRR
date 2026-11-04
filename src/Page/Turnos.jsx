@@ -30,18 +30,18 @@ export default function Turnos() {
     {
       servicio: "Medicina Nuclear | Camara gamma | PET CT",
       detalle: "Cámara Gamma / PET CT ",
-      telefono: "(362) 528-4431",
-      whatsapp: "3625284431",
+      telefono: "(362) 488-0444",
+      whatsapp: "3624880444",
       horario: "Lunes a viernes 7:30hs. a 20:30hs.",
-      img: "/qr/medicinaNuclear.png",
+      img: "/qr/diagnosticoImagenes.png",
     },
     {
       servicio: "Practicas Medicas | Cheq-In",
       detalle: "Prácticas Médicas / Cheq-In / Especialidades",
-      telefono: "(362) 548-8284",
-      whatsapp: "3625488284",
+      telefono: "(362) 488-0444",
+      whatsapp: "3624880444",
       horario: "Lunes a viernes 8:00hs. a 20.30hs.",
-      img: "/qr/consultoriosExternos.png",
+      img: "/qr/diagnosticoImagenes.png",
     },
   ]
 
