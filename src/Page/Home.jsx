@@ -1,13 +1,15 @@
 // import Hero from "../components/Hero"
 // Campaña Octubre Rosa: hero temporal
 //import HeroOctubreRosa from "../components/HeroOctubreRosa"
+// Campaña Noviembre Azul (diabetes): hero temporal
+import HeroNoviembreAzul from "../components/HeroNoviembreAzul"
 import VideoStack from "../components/VideoStack"
 import Servicios from "../components/Servicios"
 import AccesosRapidos from "../components/AccesosRapidos"
 import CTA from "../components/CTA"
 import SucursalesHome from "../components/SucursalesHome"
-// Hero original (desactivado durante Octubre Rosa)
-import Slogan from "../components/Slogan"
+// Hero original (desactivado durante Noviembre Azul)
+// import Slogan from "../components/Slogan"
 import SeoTags from "../components/SeoTags"
 import Testimonials from "../components/Testimonials"
 import Stats from "../components/Stats"
@@ -24,9 +26,10 @@ export default function Home() {
         keywords="diagnóstico por imágenes Resistencia, resonancia magnética Chaco, tomografía, ecografía, mamografía, densitometría, ICRR"
         jsonLd={[organizationSchema(), websiteSchema(), ...allSucursalesSchema()]}
       />
-      {/* Hero original — descomentar al terminar Octubre Rosa y quitar <HeroOctubreRosa /> */}
-      <Slogan />
+      {/* Hero original — descomentar al terminar Noviembre Azul y quitar <HeroNoviembreAzul /> */}
+      {/* <Slogan /> */}
       {/* <HeroOctubreRosa /> */}
+      <HeroNoviembreAzul />
       <AccesosRapidos />
       <Servicios />
       <VideoStack />
