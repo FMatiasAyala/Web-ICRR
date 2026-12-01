@@ -2,14 +2,14 @@
 // Campaña Octubre Rosa: hero temporal
 //import HeroOctubreRosa from "../components/HeroOctubreRosa"
 // Campaña Noviembre Azul (diabetes): hero temporal
-import HeroNoviembreAzul from "../components/HeroNoviembreAzul"
+// import HeroNoviembreAzul from "../components/HeroNoviembreAzul"
 import VideoStack from "../components/VideoStack"
 import Servicios from "../components/Servicios"
 import AccesosRapidos from "../components/AccesosRapidos"
 import CTA from "../components/CTA"
 import SucursalesHome from "../components/SucursalesHome"
 // Hero original (desactivado durante Noviembre Azul)
-// import Slogan from "../components/Slogan"
+import Slogan from "../components/Slogan"
 import SeoTags from "../components/SeoTags"
 import Testimonials from "../components/Testimonials"
 import Stats from "../components/Stats"
@@ -27,9 +27,9 @@ export default function Home() {
         jsonLd={[organizationSchema(), websiteSchema(), ...allSucursalesSchema()]}
       />
       {/* Hero original — descomentar al terminar Noviembre Azul y quitar <HeroNoviembreAzul /> */}
-      {/* <Slogan /> */}
+      <Slogan />
       {/* <HeroOctubreRosa /> */}
-      <HeroNoviembreAzul />
+      {/* <HeroNoviembreAzul /> */}
       <AccesosRapidos />
       <Servicios />
       <VideoStack />
