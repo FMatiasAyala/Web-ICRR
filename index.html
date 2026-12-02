@@ -49,6 +49,8 @@
   <!-- Rendimiento: precarga de orígenes externos -->
   <link rel="preconnect" href="https://www.google.com" />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <!-- LCP de la portada: sin esto la imagen recién se descubre cuando React termina de cargar -->
+  <link rel="preload" as="image" href="/banners/hero.webp" type="image/webp" fetchpriority="high" />
 
   <!-- Datos estructurados base (entidad del negocio) -->
   <script type="application/ld+json">

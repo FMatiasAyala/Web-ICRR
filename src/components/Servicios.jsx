@@ -10,7 +10,7 @@ export default function ServiciosHome() {
       color: "bg-[#254DF5]",
       title: "Diagnóstico por imágenes",
       desc: "Servicios de ecografía, tomografía, resonancia y más con equipos de última generación.",
-      img: "/img/diagnosticoImagen.webp",
+      img: "/img/diagnosticoImagen.webp", w: 497, h: 183,
       slug: "diagnostico-por-imagen",
       especial: false
     },
@@ -19,7 +19,7 @@ export default function ServiciosHome() {
       color: "bg-[#25DF85]",
       title: "Terapia Radiante",
       desc: "Tratamientos personalizados con enfoque en precisión y seguridad.",
-      img: "/img/servicios/equipoTerapia.webp",
+      img: "/img/servicios/equipoTerapia.webp", w: 1400, h: 934,
       slug: "terapia-radiante",
       especial: false
     },
@@ -28,7 +28,7 @@ export default function ServiciosHome() {
       color: "bg-[#F5BB25]",
       title: "Prácticas Médicas",
       desc: "Procedimientos de apoyo diagnóstico y seguimiento clínico integral.",
-      img: "/img/practicasMedicas.webp",
+      img: "/img/practicasMedicas.webp", w: 498, h: 185,
       slug: "practicas-medicas",
       especial: false
     },
@@ -116,6 +116,8 @@ export default function ServiciosHome() {
               <div className="relative h-[200px] overflow-hidden rounded-t-3xl pt-1">
                 <img
                   src={s.img}
+                  width={s.w}
+                  height={s.h}
                   loading="lazy"
                   decoding="async"
                   alt=""

@@ -11,7 +11,7 @@ export default function ServiciosPage() {
       icon: <LucideXCircle className="w-12 h-12 text-[#2E86AB]" />,
       title: "Diagnóstico por Imagen",
       desc: "Equipos de resonancia, tomografía, ecografía y mamografía digital con tecnología de alta resolución y baja dosis.",
-      img: "/img/diagnosticoImagen.webp",
+      img: "/img/diagnosticoImagen.webp", w: 497, h: 183,
       slug: "diagnostico-por-imagen",
       bg: "bg-[#E8F4FB]",
       abbr: "Di",
@@ -21,7 +21,7 @@ export default function ServiciosPage() {
       icon: <Radiation className="w-12 h-12 text-[#2E86AB]" />,
       title: "Terapia Radiante",
       desc: "Tratamientos personalizados con planificación 3D, control de dosis y seguimiento médico integral.",
-      img: "/img/servicios/equipoTerapia.webp",
+      img: "/img/servicios/equipoTerapia.webp", w: 1400, h: 934,
       slug: "terapia-radiante",
       bg: "bg-[#F5F8FF]",
       abbr: "Tr",
@@ -31,7 +31,7 @@ export default function ServiciosPage() {
       icon: <Stethoscope className="w-12 h-12 text-[#2E86AB]" />,
       title: "Prácticas Médicas",
       desc: "Procedimientos mínimamente invasivos y de apoyo diagnóstico, realizados por profesionales especializados.",
-      img: "/img/practicasMedicas.webp",
+      img: "/img/practicasMedicas.webp", w: 498, h: 185,
       slug: "practicas-medicas",
       bg: "bg-[#EFFAF6]",
       abbr: "Pm",
@@ -49,7 +49,7 @@ export default function ServiciosPage() {
       icon: <HeartPulse className="w-12 h-12 text-[#2E86AB]" />,
       title: "Cheq-In",
       desc: "Cheqin es el punto de partida. Un programa que te permite obtener en media jornada tu estado de salud general.",
-      img: "/img/servicios/Cheq-in.webp",
+      img: "/img/servicios/Cheq-in.webp", w: 1600, h: 449,
       slug: "cheq-in",
       bg: "bg-[#E8F4FB]",
       abbr: "Cq",
@@ -101,6 +101,8 @@ export default function ServiciosPage() {
               <div className="relative h-64 overflow-hidden rounded-t-[2.5rem] pt-1">
                 <img
                   src={s.img}
+                  width={s.w}
+                  height={s.h}
                   loading="lazy"
                   decoding="async"
                   alt=""

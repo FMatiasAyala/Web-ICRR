@@ -54,7 +54,7 @@ function AccesosRapidos() {
                   {a.externo && <span className="sr-only"> (se abre en una pestaña nueva)</span>}
                 </h2>
                 <div aria-hidden="true" className="w-12 h-12 rounded-full border border-[#0B2CF5]/20 flex items-center justify-center bg-white shadow-sm flex-shrink-0">
-                  <img src={a.img} alt="" className="w-6 h-6 object-contain" />
+                  <img src={a.img} alt="" width={24} height={24} className="w-6 h-6 object-contain" />
                 </div>
               </div>
               <p className="text-[#0B2CF5] text-xs leading-relaxed opacity-80 mt-auto pr-4 font-medium">

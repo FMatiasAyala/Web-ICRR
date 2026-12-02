@@ -96,7 +96,7 @@ function VideoStack() {
                 to="/servicios"
                 className="hidden sm:inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 font-bold text-[#0B2CF5] shadow-lg transition hover:bg-[#F4F6FB] hover:scale-105"
               >
-                Más información
+                Más información <span className="sr-only">sobre nuestros servicios</span>
               </Link>
             </div>
           </div>

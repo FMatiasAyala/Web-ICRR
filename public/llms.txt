@@ -1,0 +1,30 @@
+# Instituto Consultorio Radiológico Resistencia (ICRR)
+
+> Centro de diagnóstico por imágenes en Resistencia, Chaco (Argentina): resonancias, tomografías, ecografías, mamografías, radiografías, densitometrías, medicina nuclear, terapia radiante y prácticas médicas. Sedes en Resistencia, Sáenz Peña y Fontana.
+
+Turnos por WhatsApp al +54 9 362 488-0444 o por correo a turnoscrr@gmail.com. Sede central: Av. 9 de Julio 635, Resistencia, Chaco.
+
+## Servicios
+
+- [Todos los servicios](https://icrr.com.ar/servicios): listado de las áreas del instituto
+- [Diagnóstico por imágenes](https://icrr.com.ar/servicios/diagnostico-por-imagen): resonancia, tomografía, ecografía, mamografía, radiografía, densitometría y medicina nuclear
+- [Terapia radiante](https://icrr.com.ar/servicios/terapia-radiante): radioterapia de precisión con planificación 3D
+- [Prácticas médicas](https://icrr.com.ar/servicios/practicas-medicas): consultorios especializados y procedimientos de apoyo diagnóstico
+- [Cheq-In](https://icrr.com.ar/servicios/cheq-in): chequeos de salud en una jornada (General, Cardio y Óseo)
+
+## Pacientes
+
+- [Turnos](https://icrr.com.ar/turnos): canales para pedir turno y preguntas frecuentes
+- [Novedades](https://icrr.com.ar/novedades): noticias y campañas del instituto
+
+## Sedes
+
+- [Todas las sedes](https://icrr.com.ar/sucursales)
+- [Resistencia](https://icrr.com.ar/sucursales/central): Av. 9 de Julio 635
+- [Sáenz Peña](https://icrr.com.ar/sucursales/saenzPena): Av. Juan Domingo Perón 1220
+- [Fontana](https://icrr.com.ar/sucursales/fontana): Av. Alvear 3876
+
+## Opcional
+
+- [Nosotros](https://icrr.com.ar/nosotros): historia e información institucional
+- [Mapa del sitio](https://icrr.com.ar/sitemap.xml)
