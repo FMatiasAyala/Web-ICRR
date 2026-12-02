@@ -39,7 +39,6 @@ export default function CheqIn() {
       <SeoTags
         title="Programas CHEQ-IN: Chequeo de Salud en una Jornada | ICRR"
         description="Circuitos de salud Cheq-In diseñados para evaluar tu bienestar en una sola jornada, de manera ágil y coordinada. General, Cardio y Óseo, en Resistencia, Chaco."
-        image="/servicios/cheq-in-banner.jpg"
         path="/servicios/cheq-in"
         keywords="cheq-in, chequeo de salud Resistencia, control médico preventivo, chequeo cardiovascular, salud ósea, Chaco"
         jsonLd={[
@@ -47,7 +46,6 @@ export default function CheqIn() {
             name: "Programas CHEQ-IN",
             description: "Chequeos de salud integrales en una sola jornada: General, Cardio y Óseo.",
             path: "/servicios/cheq-in",
-            image: "/servicios/cheq-in-banner.jpg",
           }),
           breadcrumbSchema([
             { name: "Inicio", path: "/" },
@@ -57,15 +55,6 @@ export default function CheqIn() {
         ]}
       />
       <section className="relative min-h-screen bg-[#F4F6FB] pb-24 overflow-x-hidden">
-        {/* Fondo decorativo tenue */}
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-10 mix-blend-luminosity">
-          <img
-            src="/servicios/cheq-in-banner.jpg"
-            alt="" aria-hidden="true"
-            className="w-full h-[600px] object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F4F6FB] opacity-100 h-[600px]" />
-        </div>
 
         <div className="relative z-10 container mx-auto px-6 pt-16 md:pt-24 mb-16 space-y-24">
           {/* Encabezado Principal */}

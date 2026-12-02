@@ -5,25 +5,46 @@ import { Pause, Play } from "lucide-react"
 
 function VideoStack() {
   const videoRef = useRef(null)
+  // playing = intención del usuario (botón de pausa). El video sólo corre si además está en pantalla.
   const [playing, setPlaying] = useState(true)
+  const playingRef = useRef(true)
 
   // WCAG 2.2.2: un video que se reproduce solo y dura más de 5 s necesita
   // un control para pausarlo. Si el usuario pidió reducir movimiento, arranca pausado.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      videoRef.current?.pause()
+      playingRef.current = false
       setPlaying(false)
     }
+  }, [])
+
+  // Rendimiento: con preload="none" el video (varios MB) no se descarga al abrir la página.
+  // Recién empieza a bajarse y reproducirse cuando la sección entra en pantalla,
+  // y se pausa al salir para no gastar batería ni datos.
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v || !("IntersectionObserver" in window)) return
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && playingRef.current) v.play().catch(() => {})
+        else v.pause()
+      },
+      { threshold: 0.25 }
+    )
+    obs.observe(v)
+    return () => obs.disconnect()
   }, [])
 
   const toggle = () => {
     const v = videoRef.current
     if (!v) return
     if (v.paused) {
-      v.play()
+      v.play().catch(() => {})
+      playingRef.current = true
       setPlaying(true)
     } else {
       v.pause()
+      playingRef.current = false
       setPlaying(false)
     }
   }
@@ -37,7 +58,7 @@ function VideoStack() {
           <div className="focus-on-dark relative z-10 overflow-hidden rounded-[2.5rem] bg-black shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white">
             <video
               ref={videoRef}
-              autoPlay
+              preload="none"
               loop
               muted
               playsInline

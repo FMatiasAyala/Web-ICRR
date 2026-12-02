@@ -110,7 +110,9 @@ export default function Turnos() {
               className="relative z-10 w-full lg:w-[45%] max-w-[600px]"
             >
               <img
-                src="/banners/turnos.png"
+                src="/banners/turnos.webp"
+                width={611}
+                height={814}
                 alt=""
                 className="w-full h-auto drop-shadow-[0_35px_35px_rgba(0,0,0,0.15)]"
               />
@@ -144,6 +146,8 @@ export default function Turnos() {
                 <div className="bg-[#f8fafc] p-6 rounded-3xl mb-8 flex items-center justify-center w-full aspect-square max-w-[200px] border border-gray-50">
                   <img
                     src={c.img}
+                    loading="lazy"
+                    decoding="async"
                     alt={`Código QR para pedir turno de ${c.servicio.replaceAll(" | ", ", ")} por WhatsApp`}
                     className="w-full h-full object-contain"
                   />
