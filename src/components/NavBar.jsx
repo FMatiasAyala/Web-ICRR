@@ -73,7 +73,7 @@ export default function Navbar() {
       <div className="bg-white w-full">
         <div className="container mx-auto flex h-24 items-center justify-between px-6 lg:px-12 relative z-50">
           <Link to="/inicio" className="text-white font-bold tracking-wide flex-shrink-0">
-            <img src="/logos/logo_icrr.webp" className="h-20 w-auto object-contain" alt="ICRR - Ir al inicio" />
+            <img src="/logos/logo_icrr.webp" width={142} height={80} className="h-20 w-auto object-contain" alt="ICRR - Ir al inicio" />
           </Link>
 
           {/* Desktop */}

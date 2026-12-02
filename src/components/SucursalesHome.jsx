@@ -85,6 +85,8 @@ export default function SucursalesHome({ asPage = false }) {
             <Link to={`/sucursales/${s.slug}`} aria-label={`Ver la sede ${s.nombre}`} className="w-full aspect-square overflow-hidden block flex-none shadow-md bg-gray-200">
               <img
                 src={s.img}
+                width={800}
+                height={750}
                 loading="lazy"
                 decoding="async"
                 alt={`Fachada de la sede ${s.nombre}`}

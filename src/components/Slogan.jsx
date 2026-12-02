@@ -8,6 +8,8 @@ export default function Slogan() {
       {/* Imagen de fondo */}
       <img
         src="/banners/hero.webp"
+        width={1920}
+        height={1280}
         // Imagen LCP de la portada: se descarga primero. En minúscula porque React 18
         // no reconoce "fetchPriority" (sí desde React 19).
         // eslint-disable-next-line react/no-unknown-property
