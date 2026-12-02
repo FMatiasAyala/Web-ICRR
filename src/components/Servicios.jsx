@@ -89,7 +89,7 @@ export default function ServiciosHome() {
           >
             Explorá nuestros servicios
           </motion.h2>
-          <p className="text-gray-500 text-lg md:text-xl font-medium max-w-3xl mx-auto">
+          <p className="text-gray-600 text-lg md:text-xl font-medium max-w-3xl mx-auto">
             Tecnología, precisión y atención personalizada en cada área.
           </p>
         </div>
@@ -109,25 +109,24 @@ export default function ServiciosHome() {
               }}
               className="relative group rounded-3xl shadow-md bg-white hover:bg-[#fcfdff] transition-colors mt-14"
             >
-              <div className={`absolute -top-14 left-1/2 -translate-x-1/2 w-28 h-28 ${s.color} rounded-full flex items-center justify-center z-20 border-[8px] border-[#F4F6FB] shadow-md`}>
+              <div aria-hidden="true" className={`absolute -top-14 left-1/2 -translate-x-1/2 w-28 h-28 ${s.color} rounded-full flex items-center justify-center z-20 border-[8px] border-[#F4F6FB] shadow-md`}>
                 <span className="text-white text-4xl font-black">{s.abbr}</span>
               </div>
 
               <div className="relative h-[200px] overflow-hidden rounded-t-3xl pt-1">
                 <img
                   src={s.img}
-                  alt={s.title}
+                  alt=""
                   className="h-full w-full object-cover px-3 pt-3 rounded-[2rem] transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
 
               <div className="px-6 pb-8 pt-6 text-center">
                 <h3 className="text-[22px] font-black text-[#505050] mb-3">{s.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed mb-6 font-medium px-2">{s.desc}</p>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6 font-medium px-2">{s.desc}</p>
                 <Link
                   to={`/servicios/${s.slug}`}
                   className="inline-flex items-center justify-center text-[#505050] hover:text-[#0B2CF5] transition-colors"
-                  aria-label={`Ver detalles de ${s.title}`}
                   title={`Ver detalles de ${s.title}`}
                 >
                   <span className="sr-only">Ver detalles de {s.title}</span>
@@ -151,7 +150,7 @@ export default function ServiciosHome() {
           >
             Chequeos completos
           </motion.h2>
-          <p className="text-gray-500 text-lg md:text-xl font-medium max-w-3xl mx-auto mb-12">
+          <p className="text-gray-600 text-lg md:text-xl font-medium max-w-3xl mx-auto mb-12">
             Áreas dedicadas al cuidado integral, la prevención y el bienestar de nuestros pacientes.
           </p>
 
@@ -171,16 +170,17 @@ export default function ServiciosHome() {
               >
                 <Link
                   to={`/servicios/${s.slug}`}
+                  aria-label={s.title}
                   className={`group flex items-stretch ${s.color} rounded-full p-[3px] shadow-sm transition-all duration-300 w-full max-w-[420px] mx-auto hover:shadow-xl`}
                 >
-                  <div className="bg-white rounded-full px-6 py-3 flex items-center justify-center flex-shrink-0">
+                  <div aria-hidden="true" className="bg-white rounded-full px-6 py-3 flex items-center justify-center flex-shrink-0">
                     <span className="text-[#0B2CF5] font-black tracking-tight text-2xl">cheq</span>
                     <svg className="w-[22px] h-[22px] text-[#0B2CF5] mx-0.5 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                     <span className="text-[#0B2CF5] font-black tracking-tight text-2xl">in<sup className="text-xs ml-0.5">®</sup></span>
                   </div>
-                  <div className="flex-1 flex justify-center items-center px-4 gap-3">
+                  <div aria-hidden="true" className="flex-1 flex justify-center items-center px-4 gap-3">
                     {s.icon && <span className="text-white/90">{s.icon}</span>}
                     <span className="text-white font-bold text-2xl tracking-wide">
                       {s.suffix}

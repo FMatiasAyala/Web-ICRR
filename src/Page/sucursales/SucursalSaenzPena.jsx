@@ -71,9 +71,9 @@ export default function SucursalSaenzPena() {
                 <div className="w-16 h-16 bg-[#F4F6FB] rounded-2xl flex items-center justify-center text-[#0B2CF5] mb-6 group-hover:bg-white/20 group-hover:text-white transition-colors">
                   {cloneElement(item.icon, { className: "w-8 h-8" })}
                 </div>
-                <h3 className="text-xl font-black text-[#0B2CF5] mb-3 group-hover:text-white transition-colors">{item.title}</h3>
+                <h2 className="text-xl font-black text-[#0B2CF5] mb-3 group-hover:text-white transition-colors">{item.title}</h2>
                 <p className="text-[#505050] font-medium group-hover:text-white/90 transition-colors">{item.desc}</p>
-                <p className="text-gray-500 text-sm font-medium group-hover:text-white/70 transition-colors uppercase tracking-wider mt-1">{item.sub}</p>
+                <p className="text-gray-600 text-sm font-medium group-hover:text-white/90 transition-colors uppercase tracking-wider mt-1">{item.sub}</p>
               </motion.div>
             ))}
           </div>

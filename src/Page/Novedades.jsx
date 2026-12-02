@@ -32,7 +32,7 @@ function PostCard({ post, i }) {
           className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
         {TypeIcon && (
-          <span className="absolute top-4 right-4 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm">
+          <span aria-hidden="true" className="absolute top-4 right-4 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm">
             <TypeIcon className="w-4 h-4" />
           </span>
         )}
@@ -42,10 +42,10 @@ function PostCard({ post, i }) {
           {post.caption}
         </p>
         <div className="mt-auto pt-6 flex items-center justify-between text-[13px]">
-          <span className="text-[#505050]/70 font-medium">{formatFecha(post.timestamp)}</span>
+          <time dateTime={post.timestamp} className="text-[#505050] font-medium">{formatFecha(post.timestamp)}</time>
           <span className="inline-flex items-center gap-1 font-black text-[#0B2CF5]">
-            Ver en Instagram
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            Ver en Instagram<span className="sr-only"> (se abre en una pestaña nueva)</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </span>
         </div>
       </div>
@@ -79,19 +79,20 @@ export default function Novedades() {
             initial={{ scale: 0.8, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
+            aria-hidden="true"
             className="w-20 h-20 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] rounded-[2rem] flex items-center justify-center text-white mb-8 shadow-lg"
           >
             <Instagram className="w-10 h-10" />
           </motion.div>
 
-          <motion.h2
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-5xl md:text-7xl font-black text-[#0B2CF5] mb-8 tracking-tight"
           >
             Novedades
-          </motion.h2>
+          </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -106,7 +107,9 @@ export default function Novedades() {
         </div>
 
         {/* Publicaciones de Instagram (o placeholders mientras no haya feed) */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+        <h2 className="sr-only">Últimas publicaciones de Instagram</h2>
+        {!posts && <p className="sr-only" role="status">Cargando publicaciones…</p>}
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto" aria-busy={!posts}>
           {posts ? posts.map((post, i) => <PostCard key={post.id} post={post} i={i} />) : [...Array(6)].map((_, i) => (
             <motion.div
               key={i}
@@ -114,6 +117,7 @@ export default function Novedades() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
+              aria-hidden="true"
               className="bg-white rounded-[2.5rem] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-50 group hover:shadow-2xl transition-all duration-500"
             >
               <div className="h-72 bg-[#F4F6FB] relative overflow-hidden">
@@ -144,9 +148,9 @@ export default function Novedades() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 rounded-full bg-white text-[#0B2CF5] px-12 py-5 font-black text-lg shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all group"
           >
-            <Instagram className="w-6 h-6 text-[#ee2a7b]" />
-            CONECTAR EN INSTAGRAM
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <Instagram className="w-6 h-6 text-[#C1166B]" aria-hidden="true" />
+            CONECTAR EN INSTAGRAM<span className="sr-only"> (se abre en una pestaña nueva)</span>
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </a>
         </motion.div>
       </div>

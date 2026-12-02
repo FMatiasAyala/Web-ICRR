@@ -114,11 +114,11 @@ export default function CheqInGeneral() {
               </div>
               <ul className="text-[#606060] text-sm font-medium leading-relaxed max-w-[300px] text-left space-y-2">
                 <li className="flex items-start">
-                  <span className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
                   <span>Personas que desean conocer su estado de salud actual.</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
                   <span>Personas que buscan realizar un control preventivo completo.</span>
                 </li>
               </ul>
@@ -132,23 +132,23 @@ export default function CheqInGeneral() {
               <p className="text-[#707070] text-xs italic mb-2">Según indicación médica:</p>
               <ul className="text-[#606060] text-sm font-medium leading-relaxed text-left space-y-1">
                 <li className="flex items-start">
-                  <span className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
                   <span>Laboratorio de análisis clínicos completo</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
                   <span>Ecocardiograma Doppler</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
                   <span>Eco Doppler de vasos de cuello</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
                   <span>Prueba ergométrica computarizada</span>
                 </li>
                 <li className="flex items-start">
-                  <span className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#001cf0] mr-2 text-lg leading-none">•</span>
                   <span>TAC de tórax sin contraste</span>
                 </li>
               </ul>

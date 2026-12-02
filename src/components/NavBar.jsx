@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import { NavLink, Link, useLocation } from "react-router-dom"
 import TopBar from "./TopBar"
 
@@ -23,9 +23,34 @@ const brandHover = "hover:text-[#0B2CF5]"
 const mobileActive = "bg-[#F4F6FB] text-[#0B2CF5]"
 
 
+/* Aviso para lectores de pantalla en enlaces que abren otra pestaña (WCAG 3.2.5) */
+const NuevaPestana = () => <span className="sr-only"> (se abre en una pestaña nueva)</span>
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [portalOpen, setPortalOpen] = useState(false)
   const location = useLocation()
+  const portalRef = useRef(null)
+  const toggleRef = useRef(null)
+
+  // Cerrar menús con Escape (WCAG 2.1.2 / 1.4.13) y al cambiar de ruta
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "Escape") return
+      if (portalOpen) setPortalOpen(false)
+      if (open) {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
+  }, [open, portalOpen])
+
+  useEffect(() => {
+    setOpen(false)
+    setPortalOpen(false)
+  }, [location.pathname])
 
   const handleInicioClick = () => {
     // Si ya estamos en /inicio, forzar scroll arriba
@@ -48,11 +73,11 @@ export default function Navbar() {
       <div className="bg-white w-full">
         <div className="container mx-auto flex h-24 items-center justify-between px-6 lg:px-12 relative z-50">
           <Link to="/inicio" className="text-white font-bold tracking-wide flex-shrink-0">
-            <img src="/logos/logo_icrr.webp" className="h-20 w-auto object-contain" alt="Logo ICRR" />
+            <img src="/logos/logo_icrr.webp" className="h-20 w-auto object-contain" alt="ICRR - Ir al inicio" />
           </Link>
 
           {/* Desktop */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8 flex-1 justify-end">
+          <nav aria-label="Principal" className="hidden lg:flex items-center gap-6 xl:gap-8 flex-1 justify-end">
             {links.map(({ to, label }) => (
               <NavLink
                 key={to}
@@ -68,11 +93,29 @@ export default function Navbar() {
             ))}
 
             {/* Portal Dropdown */}
-            <div className="relative group flex flex-col items-center">
-              <button className={`${portalBtn} text-white font-black px-7 py-2.5 rounded-full text-[15px] transition-all tracking-tight`}>
+            <div
+              ref={portalRef}
+              className="relative group flex flex-col items-center"
+              onMouseEnter={() => setPortalOpen(true)}
+              onMouseLeave={() => setPortalOpen(false)}
+              onBlur={(e) => {
+                // cerrar cuando el foco sale del menú
+                if (!portalRef.current?.contains(e.relatedTarget)) setPortalOpen(false)
+              }}
+            >
+              <button
+                type="button"
+                aria-expanded={portalOpen}
+                aria-controls="menu-portal"
+                onClick={() => setPortalOpen((v) => !v)}
+                className={`${portalBtn} text-white font-black px-7 py-2.5 rounded-full text-[15px] transition-all tracking-tight`}
+              >
                 Portal
               </button>
-              <div className="absolute top-[100%] pt-3 w-max opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 origin-top">
+              <div
+                id="menu-portal"
+                className={`absolute top-[100%] pt-3 w-max transition-all duration-300 origin-top ${portalOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
+              >
                 <div className="flex flex-col bg-white rounded-2xl shadow-[0_10px_40px_rgb(0,0,0,0.08)] border border-gray-100 p-2 min-w-[150px]">
                   <a
                     href="https://pacientes.icrrportal.com.ar/"
@@ -80,7 +123,7 @@ export default function Navbar() {
                     rel="noopener noreferrer"
                     className={`text-[#505050] text-center font-bold text-[14px] px-4 py-2.5 rounded-xl ${dropdownLink} transition-colors`}
                   >
-                    Pacientes
+                    Pacientes<NuevaPestana />
                   </a>
                   <a
                     href="https://derivantes.icrrportal.com.ar"
@@ -88,7 +131,7 @@ export default function Navbar() {
                     rel="noopener noreferrer"
                     className={`text-[#505050] text-center font-bold text-[14px] px-4 py-2.5 rounded-xl ${dropdownLink} transition-colors mt-1`}
                   >
-                    Derivantes
+                    Derivantes<NuevaPestana />
                   </a>
                 </div>
               </div>
@@ -97,18 +140,22 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <button
-            className={`lg:hidden ${brandText} text-2xl`}
+            ref={toggleRef}
+            type="button"
+            className={`lg:hidden ${brandText} text-2xl min-w-[44px] min-h-[44px] grid place-items-center rounded-md`}
             onClick={() => setOpen((v) => !v)}
-            aria-label="Abrir menú"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={open}
+            aria-controls="menu-movil"
           >
-            ☰
+            <span aria-hidden="true">{open ? "✕" : "☰"}</span>
           </button>
         </div>
 
         {/* Mobile menu */}
         {open && (
-          <div className="lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0 z-40">
-            <nav className="container mx-auto flex flex-col px-6 py-4 gap-3">
+          <div id="menu-movil" className="lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0 z-40">
+            <nav aria-label="Principal" className="container mx-auto flex flex-col px-6 py-4 gap-3">
               {links.map(({ to, label }) => (
                 <NavLink
                   key={to}
@@ -131,15 +178,15 @@ export default function Navbar() {
                 </NavLink>
               ))}
 
-              <div className="w-full h-[1px] bg-gray-100 my-2"></div>
+              <div className="w-full h-[1px] bg-gray-100 my-2" aria-hidden="true"></div>
 
               <div className="px-4 py-2 flex flex-col gap-3">
                 <span className={`font-black ${brandText} uppercase tracking-wider text-sm`}>Portal</span>
                 <a href="https://pacientes.icrrportal.com.ar/" target="_blank" rel="noopener noreferrer" className={`text-[#505050] font-bold text-[16px] ml-4 ${brandHover}`}>
-                  Pacientes
+                  Pacientes<NuevaPestana />
                 </a>
                 <a href="https://derivantes.icrrportal.com.ar" target="_blank" rel="noopener noreferrer" className={`text-[#505050] font-bold text-[16px] ml-4 ${brandHover}`}>
-                  Derivantes
+                  Derivantes<NuevaPestana />
                 </a>
               </div>
             </nav>

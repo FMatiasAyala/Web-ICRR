@@ -101,7 +101,7 @@ export default function ServiciosPage() {
               <div className="relative h-64 overflow-hidden rounded-t-[2.5rem] pt-1">
                 <img
                   src={s.img}
-                  alt={s.title}
+                  alt=""
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B2CF5]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -113,7 +113,7 @@ export default function ServiciosPage() {
                   <div className="p-3 bg-[#F4F6FB] rounded-2xl text-[#0B2CF5]">
                     {cloneElement(s.icon, { className: "w-8 h-8" })}
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-black text-[#0B2CF5] tracking-tight">{s.title}</h3>
+                  <h2 className="text-2xl md:text-3xl font-black text-[#0B2CF5] tracking-tight">{s.title}</h2>
                 </div>
 
                 <p className="text-[#505050] font-medium text-[16px] leading-relaxed mb-8">
@@ -125,7 +125,7 @@ export default function ServiciosPage() {
                     to={`/servicios/${s.slug}`}
                     className="inline-flex items-center justify-center rounded-full bg-[#0B2CF5] px-10 py-4 text-sm font-black text-white transition-all shadow-md hover:shadow-xl hover:-translate-y-1 active:scale-95"
                   >
-                    CONOCER MÁS
+                    CONOCER MÁS<span className="sr-only"> sobre {s.title}</span>
                   </Link>
                 </div>
               </div>
@@ -152,9 +152,9 @@ export default function ServiciosPage() {
                 <CalendarDays className="w-12 h-12 text-white" />
               </div>
               <div className="max-w-xl">
-                <h3 className="text-3xl md:text-4xl font-black mb-4 leading-tight tracking-tight">
+                <h2 className="text-3xl md:text-4xl font-black mb-4 leading-tight tracking-tight">
                   ¿Tenés dudas sobre qué estudio necesitás?
-                </h3>
+                </h2>
                 <p className="text-white/80 font-medium text-lg">
                   Contactanos y nuestro equipo de asesoría médica te guiará para que recibas la mejor atención.
                 </p>

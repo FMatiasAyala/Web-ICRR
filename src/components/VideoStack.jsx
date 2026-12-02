@@ -1,34 +1,72 @@
 
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
+import { Pause, Play } from "lucide-react"
 
 function VideoStack() {
+  const videoRef = useRef(null)
+  const [playing, setPlaying] = useState(true)
+
+  // WCAG 2.2.2: un video que se reproduce solo y dura más de 5 s necesita
+  // un control para pausarlo. Si el usuario pidió reducir movimiento, arranca pausado.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      videoRef.current?.pause()
+      setPlaying(false)
+    }
+  }, [])
+
+  const toggle = () => {
+    const v = videoRef.current
+    if (!v) return
+    if (v.paused) {
+      v.play()
+      setPlaying(true)
+    } else {
+      v.pause()
+      setPlaying(false)
+    }
+  }
+
   return (
     // -mt-* hace que el bloque de video se meta debajo del Hero (efecto apilado)
-    <section className="relative mt-0 pb-10">
+    <section className="relative mt-0 pb-10" aria-labelledby="video-instituto-titulo">
       <div className="container mx-auto px-6">
         <div className="relative mx-auto max-w-5xl group">
           {/* Capa superior con el video */}
-          <div className="relative z-10 overflow-hidden rounded-[2.5rem] bg-black shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white">
+          <div className="focus-on-dark relative z-10 overflow-hidden rounded-[2.5rem] bg-black shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white">
             <video
+              ref={videoRef}
               autoPlay
               loop
               muted
               playsInline
               poster="/videoPoster.jpg"
+              aria-label="Video de las instalaciones del Instituto (sin audio)"
               className="h-[260px] w-full object-cover md:h-[360px] lg:h-[450px]"
             >
               <source src="/videoInicio.mp4" type="video/mp4" />
             </video>
 
             {/* Overlay sutil para legibilidad del texto */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061D38]/80 via-transparent to-transparent" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061D38]/80 via-transparent to-transparent" />
+
+            {/* Control de pausa */}
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={playing ? "Pausar video" : "Reproducir video"}
+              className="absolute top-4 right-4 z-20 grid h-11 w-11 place-items-center rounded-full bg-black/60 text-white backdrop-blur-sm hover:bg-black/80 transition"
+            >
+              {playing ? <Pause className="w-5 h-5" aria-hidden="true" /> : <Play className="w-5 h-5" aria-hidden="true" />}
+            </button>
 
             {/* Contenido sobre el video */}
             <div className="absolute inset-x-0 bottom-0 p-8 md:p-10 flex items-end justify-between gap-6 text-white">
               <div className="max-w-2xl">
-                <h3 className="text-xl md:text-3xl font-black mb-2 tracking-tight">
+                <h2 id="video-instituto-titulo" className="text-xl md:text-3xl font-black mb-2 tracking-tight">
                   Conocé nuestro Instituto
-                </h3>
+                </h2>
                 <p className="text-sm md:text-base text-white/90 font-medium">
                   Infraestructura de vanguardia pensada para tu comodidad y mayor precisión diagnóstica.
                 </p>

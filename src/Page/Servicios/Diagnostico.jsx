@@ -205,7 +205,7 @@ export default function Diagnostico() {
         <div className="absolute inset-0 z-0 pointer-events-none opacity-10 mix-blend-luminosity">
           <img
             src="/servicios/DI.png"
-            alt="fondo"
+            alt="" aria-hidden="true"
             className="w-full h-[600px] object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F4F6FB] opacity-100 h-[600px]" />
@@ -220,7 +220,7 @@ export default function Diagnostico() {
               viewport={{ once: true }}
               className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-[#0B2CF5] flex items-center justify-center border-[8px] border-white shadow-xl mx-auto mb-10"
             >
-              <span className="text-white text-[40px] md:text-[56px] font-black tracking-tighter">Di</span>
+              <span aria-hidden="true" className="text-white text-[40px] md:text-[56px] font-black tracking-tighter">Di</span>
             </motion.div>
             
             <motion.h1 
@@ -259,7 +259,7 @@ export default function Diagnostico() {
                   <div className="relative h-[240px] md:h-[280px] rounded-[2rem] overflow-hidden">
                     <img
                       src={serv.imagen}
-                      alt={serv.nombre}
+                      alt=""
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B2CF5]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -270,7 +270,7 @@ export default function Diagnostico() {
                 <div className="p-8 md:p-10 flex-grow flex flex-col">
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-[#F4F6FB] flex items-center justify-center text-[#0B2CF5] flex-shrink-0">
-                      <Radiation className="w-6 h-6" strokeWidth={2.5} />
+                      <Radiation className="w-6 h-6" strokeWidth={2.5} aria-hidden="true" />
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-[#0B2CF5] leading-tight tracking-tight">
                       {serv.nombre}
@@ -284,15 +284,20 @@ export default function Diagnostico() {
                   {serv.detalle && (
                     <div className="mt-auto">
                       <button
+                        type="button"
+                        aria-expanded={abierto === i}
+                        aria-controls={`detalle-${i}`}
                         onClick={() => setAbierto(abierto === i ? null : i)}
                         className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F4F6FB] text-[#0B2CF5] text-sm font-black hover:bg-[#0B2CF5] hover:text-white transition-all duration-300"
                       >
                         {abierto === i ? "VER MENOS" : "VER MÁS DETALLE"}
+                        <span className="sr-only"> sobre {serv.nombre}</span>
                       </button>
 
                       <AnimatePresence>
                         {abierto === i && (
                           <motion.div
+                            id={`detalle-${i}`}
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}

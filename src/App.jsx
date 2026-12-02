@@ -14,7 +14,7 @@ import ScrollToTop from "./components/ScrollToTop"
 
 export default function App() {
   return (
-    <Suspense fallback={<div className="p-8">Cargando…</div>}>
+    <Suspense fallback={<div className="p-8" role="status">Cargando…</div>}>
       <ScrollToTop/>
       <Routes>
         <Route element={<AppLayout />}>

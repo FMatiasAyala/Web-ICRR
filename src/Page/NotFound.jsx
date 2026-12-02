@@ -12,7 +12,7 @@ export default function NotFound() {
           animate={{ opacity: 1, scale: 1 }}
           className="bg-white rounded-[3.5rem] p-12 md:p-24 shadow-[0_20px_60px_rgba(0,0,0,0.05)] text-center max-w-2xl w-full border border-gray-50 flex flex-col items-center"
         >
-          <div className="relative mb-12">
+          <div className="relative mb-12" aria-hidden="true">
             <span className="text-9xl md:text-[180px] font-black text-[#F4F6FB] leading-none select-none">404</span>
             <div className="absolute inset-0 flex items-center justify-center">
                <span className="text-4xl md:text-6xl font-black text-[#0B2CF5] tracking-tighter">Ups!</span>
