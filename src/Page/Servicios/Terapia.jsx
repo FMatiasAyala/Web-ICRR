@@ -28,7 +28,6 @@ export default function Terapia() {
       <SeoTags
         title="Terapia Radiante y Radioterapia en Resistencia | ICRR"
         description="Tratamientos oncológicos con radioterapia de precisión, planificación 3D, control de dosis y seguimiento médico integral. Certificación IRAM-ISO 9001 en Resistencia, Chaco."
-        image="/servicios/TR.png"
         path="/servicios/terapia-radiante"
         keywords="terapia radiante Resistencia, radioterapia Chaco, tratamiento oncológico, radioterapia de precisión, ICRR"
         jsonLd={[
@@ -36,7 +35,6 @@ export default function Terapia() {
             name: "Terapia Radiante",
             description: "Radioterapia de precisión con planificación 3D y seguimiento médico integral.",
             path: "/servicios/terapia-radiante",
-            image: "/servicios/TR.png",
           }),
           breadcrumbSchema([
             { name: "Inicio", path: "/" },
@@ -46,15 +44,6 @@ export default function Terapia() {
         ]}
       />
       <section className="relative min-h-screen bg-[#F4F6FB] pb-24 overflow-x-hidden">
-        {/* Fondo decorativo tenue */}
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-10 mix-blend-luminosity">
-          <img
-            src="/servicios/TR.png"
-            alt="" aria-hidden="true"
-            className="w-full h-[600px] object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F4F6FB] opacity-100 h-[600px]" />
-        </div>
 
         <div className="relative z-10 container mx-auto px-6 pt-16 md:pt-24 mb-16 space-y-32">
           {/* Encabezado Principal */}
@@ -129,6 +118,8 @@ export default function Terapia() {
                 <img
                   src="/img/servicios/equipoTerapia.webp"
                   alt="Equipo de radioterapia avanzada"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-white/10 lg:to-white/20" />

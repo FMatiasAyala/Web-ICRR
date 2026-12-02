@@ -116,6 +116,8 @@ export default function ServiciosHome() {
               <div className="relative h-[200px] overflow-hidden rounded-t-3xl pt-1">
                 <img
                   src={s.img}
+                  loading="lazy"
+                  decoding="async"
                   alt=""
                   className="h-full w-full object-cover px-3 pt-3 rounded-[2rem] transition-transform duration-700 group-hover:scale-105"
                 />

@@ -22,7 +22,7 @@ export default defineConfig({
         theme_color: "#0B2CF5", // color institucional
         background_color: "#ffffff",
         display: "standalone",
-        orientation: "portrait",
+        // Sin "orientation": bloquear la rotación incumple WCAG 1.3.4
         icons: [
           {
             src: "/pwa-192x192.png",

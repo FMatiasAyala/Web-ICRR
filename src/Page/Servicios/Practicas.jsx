@@ -117,7 +117,6 @@ export default function PracticasMedicas() {
       <SeoTags
         title="Prácticas Médicas y Consultorios Especializados | ICRR"
         description="Consultorios médicos especializados con atención integral en múltiples disciplinas: clínica médica, cardiología y más, en Resistencia, Chaco."
-        image="/servicios/PM.png"
         path="/servicios/practicas-medicas"
         keywords="prácticas médicas Resistencia, consultorios especializados, clínica médica, cardiología, Chaco, ICRR"
         jsonLd={[
@@ -125,7 +124,6 @@ export default function PracticasMedicas() {
             name: "Prácticas Médicas",
             description: "Consultorios médicos especializados y procedimientos de apoyo diagnóstico.",
             path: "/servicios/practicas-medicas",
-            image: "/servicios/PM.png",
           }),
           breadcrumbSchema([
             { name: "Inicio", path: "/" },
@@ -135,15 +133,6 @@ export default function PracticasMedicas() {
         ]}
       />
       <section className="relative min-h-screen bg-[#F4F6FB] pb-24 overflow-x-hidden">
-        {/* Fondo decorativo tenue */}
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-10 mix-blend-luminosity">
-          <img
-            src="/servicios/PM.png"
-            alt="" aria-hidden="true"
-            className="w-full h-[600px] object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F4F6FB] opacity-100 h-[600px]" />
-        </div>
 
         <div className="relative z-10 container mx-auto px-6 pt-16 md:pt-24 mb-16 space-y-32">
           {/* Encabezado Principal */}

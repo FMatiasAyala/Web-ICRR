@@ -4,43 +4,50 @@
 
 @font-face {
   font-family: 'Neometric';
-  src: url('./assets/Neometric-Light.otf') format('opentype');
+  src: url('./assets/Neometric-Light.woff2') format('woff2');
+  font-display: swap;
   font-weight: 300;
   font-style: normal;
 }
 @font-face {
   font-family: 'Neometric';
-  src: url('./assets/Neometric-Regular.otf') format('opentype');
+  src: url('./assets/Neometric-Regular.woff2') format('woff2');
+  font-display: swap;
   font-weight: 400;
   font-style: normal;
 }
 @font-face {
   font-family: 'Neometric';
-  src: url('./assets/Neometric-Medium.otf') format('opentype');
+  src: url('./assets/Neometric-Medium.woff2') format('woff2');
+  font-display: swap;
   font-weight: 500;
   font-style: normal;
 }
 @font-face {
   font-family: 'Neometric';
-  src: url('./assets/Neometric-Bold.otf') format('opentype');
+  src: url('./assets/Neometric-Bold.woff2') format('woff2');
+  font-display: swap;
   font-weight: 600;
   font-style: normal;
 }
 @font-face {
   font-family: 'Neometric';
-  src: url('./assets/Neometric-ExtraBold.otf') format('opentype');
+  src: url('./assets/Neometric-ExtraBold.woff2') format('woff2');
+  font-display: swap;
   font-weight: 700;
   font-style: normal;
 }
 @font-face {
   font-family: 'Neometric';
-  src: url('./assets/Neometric-Black.otf') format('opentype');
+  src: url('./assets/Neometric-Black.woff2') format('woff2');
+  font-display: swap;
   font-weight: 800;
   font-style: normal;
 }
 @font-face {
   font-family: 'Neometric';
-  src: url('./assets/Neometric-Heavy.otf') format('opentype');
+  src: url('./assets/Neometric-Heavy.woff2') format('woff2');
+  font-display: swap;
   font-weight: 900;
   font-style: normal;
 }

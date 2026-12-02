@@ -201,15 +201,6 @@ export default function Diagnostico() {
         ]}
       />
       <section className="relative min-h-screen bg-[#F4F6FB] pb-24 overflow-x-hidden">
-        {/* Fondo decorativo tenue */}
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-10 mix-blend-luminosity">
-          <img
-            src="/servicios/DI.png"
-            alt="" aria-hidden="true"
-            className="w-full h-[600px] object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F4F6FB] opacity-100 h-[600px]" />
-        </div>
 
         <div className="relative z-10 container mx-auto px-6 pt-16 md:pt-24">
           {/* Encabezado Principal */}
@@ -260,6 +251,8 @@ export default function Diagnostico() {
                     <img
                       src={serv.imagen}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B2CF5]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

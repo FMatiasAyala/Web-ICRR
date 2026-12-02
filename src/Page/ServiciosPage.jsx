@@ -49,7 +49,7 @@ export default function ServiciosPage() {
       icon: <HeartPulse className="w-12 h-12 text-[#2E86AB]" />,
       title: "Cheq-In",
       desc: "Cheqin es el punto de partida. Un programa que te permite obtener en media jornada tu estado de salud general.",
-      img: "/img/servicios/Cheq-in.png",
+      img: "/img/servicios/Cheq-in.webp",
       slug: "cheq-in",
       bg: "bg-[#E8F4FB]",
       abbr: "Cq",
@@ -101,6 +101,8 @@ export default function ServiciosPage() {
               <div className="relative h-64 overflow-hidden rounded-t-[2.5rem] pt-1">
                 <img
                   src={s.img}
+                  loading="lazy"
+                  decoding="async"
                   alt=""
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />

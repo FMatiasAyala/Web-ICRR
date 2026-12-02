@@ -1,4 +1,5 @@
 
+import { Suspense } from "react"
 import { Outlet } from "react-router-dom"
 import { MotionConfig } from "framer-motion"
 import Navbar from "../components/NavBar"
@@ -16,7 +17,10 @@ function AppLayout() {
       </a>
       <Navbar />
       <main id="contenido" tabIndex={-1} className="min-h-[60vh] bg-gray-50 text-gray-800">
-        <Outlet />
+        {/* Las páginas se cargan bajo demanda: menú y footer quedan visibles mientras tanto */}
+        <Suspense fallback={<div className="min-h-[60vh] p-8" role="status">Cargando…</div>}>
+          <Outlet />
+        </Suspense>
       </main>
       <BotonWhatsapp />
       <Footer />
