@@ -81,7 +81,7 @@ export default function CheqInOseo() {
             </div>
 
             {/* Title */}
-            <h1 className="text-5xl font-black text-[#E8BC3D] mt-8 mb-4 tracking-tight">
+            <h1 className="text-5xl font-black text-[#8F6B00] mt-8 mb-4 tracking-tight">
               Óseo
             </h1>
 
@@ -101,7 +101,7 @@ export default function CheqInOseo() {
 
             {/* Section 1 */}
             <div className="w-full mb-8 flex flex-col items-center">
-              <div className="bg-[#E8BC3D] text-[#505050] font-black rounded-full px-8 py-2 text-sm mb-3">
+              <div className="bg-[#E8BC3D] text-[#1e293b] font-black rounded-full px-8 py-2 text-sm mb-3">
                 Evaluación integral
               </div>
               <p className="text-[#606060] text-sm font-medium leading-relaxed max-w-[280px]">
@@ -111,28 +111,28 @@ export default function CheqInOseo() {
 
             {/* Section 2 */}
             <div className="w-full mb-8 flex flex-col items-center">
-              <div className="bg-[#E8BC3D] text-[#505050] font-black rounded-full px-8 py-2 text-sm mb-3">
+              <div className="bg-[#E8BC3D] text-[#1e293b] font-black rounded-full px-8 py-2 text-sm mb-3">
                 ¿Para quién está pensado?
               </div>
               <ul className="text-[#606060] text-sm font-medium leading-relaxed max-w-[300px] text-center space-y-1">
                 <li className="flex items-start justify-center">
-                  <span className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
                   <span>Personas mayores de 50 años</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#E8BC3D] mr-1.5 text-xl leading-none opacity-0">•</span>
+                  <span aria-hidden="true" className="text-[#E8BC3D] mr-1.5 text-xl leading-none opacity-0">•</span>
                   <span>Mujeres en período de menopausia</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
                   <span>Personas sedentarias o con mala nutrición</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
                   <span>Pacientes con osteoporosis o enfermedades crónicas</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
                   <span>Tratamientos prolongados</span>
                 </li>
               </ul>
@@ -140,17 +140,17 @@ export default function CheqInOseo() {
 
             {/* Section 3 */}
             <div className="w-full mb-10 flex flex-col items-center">
-              <div className="bg-[#E8BC3D] text-[#505050] font-black rounded-full px-8 py-2 text-sm mb-3">
+              <div className="bg-[#E8BC3D] text-[#1e293b] font-black rounded-full px-8 py-2 text-sm mb-3">
                 Estudios que puede incluir
               </div>
               <p className="text-[#707070] text-xs italic mb-2">Según indicación médica:</p>
               <ul className="text-[#606060] text-sm font-medium leading-relaxed text-center space-y-1">
                 <li className="flex items-start justify-center">
-                  <span className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
                   <span>Densitometría ósea de columna y caderas</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#E8BC3D] mr-1.5 text-xl leading-none">•</span>
                   <span>Laboratorio de análisis clínicos completo</span>
                 </li>
               </ul>
@@ -159,7 +159,7 @@ export default function CheqInOseo() {
             {/* CTA Button */}
             <Link
               to="/turnos"
-              className="w-full md:w-auto inline-flex items-center justify-center rounded-full bg-[#E8BC3D] text-white font-black px-12 py-4 text-lg shadow-[0_10px_20px_rgba(232,188,61,0.3)] hover:bg-[#d4a82b] transition-all hover:-translate-y-1 active:scale-95"
+              className="w-full md:w-auto inline-flex items-center justify-center rounded-full bg-[#E8BC3D] text-[#1e293b] font-black px-12 py-4 text-lg shadow-[0_10px_20px_rgba(232,188,61,0.3)] hover:bg-[#d4a82b] transition-all hover:-translate-y-1 active:scale-95"
             >
               QUIERO UN TURNO
             </Link>

@@ -44,16 +44,22 @@ export default function ObraSociales() {
       {/* Buscador */}
       <div className="max-w-xl mx-auto mb-20">
         <div className="relative group">
-          <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-[#0B2CF5]/40 group-focus-within:text-[#0B2CF5] transition-colors" />
+          <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-[#0B2CF5]/70 group-focus-within:text-[#0B2CF5] transition-colors" aria-hidden="true" />
+          <label htmlFor="buscar-obra-social" className="sr-only">Buscar obra social o prepaga por nombre o sigla</label>
           <input
-            type="text"
+            id="buscar-obra-social"
+            type="search"
             placeholder="Buscar por nombre o sigla..."
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
-            className="w-full pl-14 pr-6 py-5 bg-white border border-gray-100 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] focus:ring-4 focus:ring-[#0B2CF5]/10 focus:border-[#0B2CF5]/20 focus:outline-none transition-all text-lg font-medium placeholder:text-gray-300"
+            className="w-full pl-14 pr-6 py-5 bg-white border border-gray-100 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.04)] focus:ring-4 focus:ring-[#0B2CF5]/40 focus:border-[#0B2CF5] focus:outline-none transition-all text-lg font-medium placeholder:text-gray-500"
           />
         </div>
       </div>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {busqueda && `${filtradas.length} resultados para "${busqueda}"`}
+      </p>
 
       {/* Grid */}
       <motion.div
@@ -77,7 +83,7 @@ export default function ObraSociales() {
               <>
                 <img
                   src={o.logo}
-                  alt={o.sRazonSocial}
+                  alt=""
                   className="max-h-[60px] max-w-[110px] object-contain mb-3 group-hover:scale-110 transition-transform duration-500"
                   loading="lazy"
                 />
@@ -96,7 +102,7 @@ export default function ObraSociales() {
 
 
       {/* Nota */}
-      <p className="text-center text-gray-500 text-sm mt-12">
+      <p className="text-center text-gray-600 text-sm mt-12">
         *Los convenios pueden variar según periodo o especialidad. Recomendamos
         confirmar al momento de solicitar turno.
       </p>

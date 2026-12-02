@@ -99,7 +99,7 @@ export default function CheqInCardio() {
 
             {/* Section 1 */}
             <div className="w-full mb-8 flex flex-col items-center">
-              <div className="bg-[#D93F4A] text-white font-bold rounded-full px-8 py-2 text-sm mb-3">
+              <div className="bg-[#C03440] text-white font-bold rounded-full px-8 py-2 text-sm mb-3">
                 Evaluación integral
               </div>
               <p className="text-[#606060] text-sm font-medium leading-relaxed max-w-[280px]">
@@ -109,7 +109,7 @@ export default function CheqInCardio() {
 
             {/* Section 2 */}
             <div className="w-full mb-8 flex flex-col items-center">
-              <div className="bg-[#D93F4A] text-white font-bold rounded-full px-8 py-2 text-sm mb-3">
+              <div className="bg-[#C03440] text-white font-bold rounded-full px-8 py-2 text-sm mb-3">
                 ¿Para quién está pensado?
               </div>
               <p className="text-[#707070] text-xs italic mb-2">Este chequeo es ideal si:</p>
@@ -122,41 +122,41 @@ export default function CheqInCardio() {
 
             {/* Section 3 */}
             <div className="w-full mb-10 flex flex-col items-center">
-              <div className="bg-[#D93F4A] text-white font-bold rounded-full px-8 py-2 text-sm mb-3">
+              <div className="bg-[#C03440] text-white font-bold rounded-full px-8 py-2 text-sm mb-3">
                 Estudios que puede incluir
               </div>
               <p className="text-[#707070] text-xs italic mb-2">Según indicación médica:</p>
               <ul className="text-[#606060] text-sm font-medium leading-relaxed text-center space-y-1">
                 <li className="flex items-start justify-center">
-                  <span className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
                   <span>Laboratorio de análisis clínicos completo</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
                   <span>Electrocardiograma</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
                   <span>Ecocardiograma Doppler</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
                   <span>Eco Doppler de vasos de cuello</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
                   <span>Prueba ergométrica computarizada</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
                   <span>Estudio de perfusión miocárdica estrés-reposo</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
                   <span>MAPA</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#D93F4A] mr-1.5 text-xl leading-none">•</span>
                   <span>Holter de 24 horas</span>
                 </li>
               </ul>
@@ -165,7 +165,7 @@ export default function CheqInCardio() {
             {/* CTA Button */}
             <Link
               to="/turnos"
-              className="w-full md:w-auto inline-flex items-center justify-center rounded-full bg-[#D93F4A] text-white font-black px-12 py-4 text-lg shadow-[0_10px_20px_rgba(217,63,74,0.3)] hover:bg-[#c03440] transition-all hover:-translate-y-1 active:scale-95"
+              className="w-full md:w-auto inline-flex items-center justify-center rounded-full bg-[#C03440] text-white font-black px-12 py-4 text-lg shadow-[0_10px_20px_rgba(217,63,74,0.3)] hover:bg-[#A82C36] transition-all hover:-translate-y-1 active:scale-95"
             >
               QUIERO UN TURNO
             </Link>

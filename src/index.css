@@ -57,3 +57,51 @@
 .animate-kenburns-once {
   animation: kenburns-once 8s ease-in-out forwards;
 }
+
+/* ===== Accesibilidad (WCAG 2.2 AA) ===== */
+
+/* 2.4.7 / 2.4.11 — Foco visible en todos los elementos interactivos al navegar con teclado */
+:focus-visible {
+  outline: 3px solid #0B2CF5;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Sobre fondos de color de marca el contorno azul no se ve: usar blanco */
+.focus-on-dark :focus-visible,
+.focus-on-dark:focus-visible {
+  outline-color: #ffffff;
+}
+/* El <main> recibe el foco programáticamente al cambiar de página: sin contorno */
+main:focus {
+  outline: none;
+}
+
+/* 2.4.1 — Enlace "Saltar al contenido": oculto hasta recibir el foco */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: #0B2CF5;
+  color: #fff;
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+  outline-color: #ffffff;
+}
+
+/* 2.3.3 / 2.2.2 — Respetar "reducir movimiento" del sistema operativo */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

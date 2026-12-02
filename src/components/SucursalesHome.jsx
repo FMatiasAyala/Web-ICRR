@@ -8,6 +8,8 @@ import { breadcrumbSchema, allSucursalesSchema } from "../config/structuredData"
 // `asPage` solo es true cuando se renderiza como ruta /sucursales (no como sección del Home),
 // para no duplicar las etiquetas SEO en la página de inicio.
 export default function SucursalesHome({ asPage = false }) {
+  // Como página propia (/sucursales) este es el título principal: <h1>
+  const Heading = asPage ? motion.h1 : motion.h2
   const sucursales = [
     {
       prefix: "Sede",
@@ -51,7 +53,7 @@ export default function SucursalesHome({ asPage = false }) {
         />
       )}
       <div className="container mx-auto px-6 mb-12 text-center" id="sucursales">
-        <motion.h2
+        <Heading
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -59,8 +61,8 @@ export default function SucursalesHome({ asPage = false }) {
           className="text-4xl md:text-[40px] font-black text-[#0B2CF5] mb-4 tracking-tight"
         >
           Conocé nuestras sedes
-        </motion.h2>
-        <p className="text-gray-500 text-lg md:text-xl font-medium max-w-3xl mx-auto">
+        </Heading>
+        <p className="text-gray-600 text-lg md:text-xl font-medium max-w-3xl mx-auto">
           Estamos presentes en distintos puntos para ofrecerte una atención cercana y personalizada.
         </p>
       </div>
@@ -80,10 +82,10 @@ export default function SucursalesHome({ asPage = false }) {
             className="group flex flex-col hover:-translate-y-2 transition-transform duration-500"
           >
             {/* Imagen clickeable */}
-            <Link to={`/sucursales/${s.slug}`} className="w-full aspect-square overflow-hidden block flex-none shadow-md bg-gray-200">
+            <Link to={`/sucursales/${s.slug}`} aria-label={`Ver la sede ${s.nombre}`} className="w-full aspect-square overflow-hidden block flex-none shadow-md bg-gray-200">
               <img
                 src={s.img}
-                alt={s.nombre}
+                alt={`Fachada de la sede ${s.nombre}`}
                 className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
             </Link>
@@ -91,16 +93,16 @@ export default function SucursalesHome({ asPage = false }) {
             {/* Info directa sobre el fondo */}
             <div className="flex-grow flex flex-col pt-5">
               <div className="flex items-center gap-1.5 mb-1.5 text-[#0B2CF5]">
-                <MapPin className="w-[18px] h-[18px] shrink-0" strokeWidth={2.5} />
+                <MapPin className="w-[18px] h-[18px] shrink-0" strokeWidth={2.5} aria-hidden="true" />
                 <h3 className="text-xl md:text-[22px] tracking-tight whitespace-nowrap">
                   <span className="font-normal">{s.prefix}</span>{" "}
                   <span className="font-black">{s.nombre}</span>
                 </h3>
               </div>
-              <p className="text-gray-500 text-[13px] md:text-sm leading-snug font-medium whitespace-pre-line ml-[24px]">
+              <p className="text-gray-600 text-[13px] md:text-sm leading-snug font-medium whitespace-pre-line ml-[24px]">
                 {s.direccion}
               </p>
-              <div className="w-9 h-[3px] bg-[#0B2CF5] mt-3 ml-[24px]"></div>
+              <div aria-hidden="true" className="w-9 h-[3px] bg-[#0B2CF5] mt-3 ml-[24px]"></div>
             </div>
           </motion.div>
         ))}

@@ -50,7 +50,7 @@ export default function Terapia() {
         <div className="absolute inset-0 z-0 pointer-events-none opacity-10 mix-blend-luminosity">
           <img
             src="/servicios/TR.png"
-            alt="fondo"
+            alt="" aria-hidden="true"
             className="w-full h-[600px] object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F4F6FB] opacity-100 h-[600px]" />

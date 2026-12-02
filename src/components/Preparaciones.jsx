@@ -1,6 +1,5 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { details } from "framer-motion/client"
 
 export default function Preparaciones() {
   const [activoServicio, setActivoServicio] = useState(null)
@@ -664,26 +663,35 @@ Peso límite del paciente: 140 kg. Si el técnico o médico determinan que el pa
             className="bg-white rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 overflow-hidden transition-all duration-300"
           >
             {/* === Servicio principal === */}
+            <h3>
             <button
+              type="button"
+              id={`prep-btn-${i}`}
+              aria-expanded={activoServicio === i}
+              aria-controls={`prep-panel-${i}`}
               onClick={() =>
                 setActivoServicio(activoServicio === i ? null : i)
               }
-              className={`w-full flex justify-between items-center px-8 py-6 transition-all duration-300 ${activoServicio === i ? 'bg-[#F4F6FB]' : 'bg-white hover:bg-gray-50'}`}
+              className={`w-full flex justify-between items-center text-left px-8 py-6 transition-all duration-300 ${activoServicio === i ? 'bg-[#F4F6FB]' : 'bg-white hover:bg-gray-50'}`}
             >
-              <h2 className="text-xl md:text-2xl font-black text-[#0B2CF5] tracking-tight">
+              <span className="text-xl md:text-2xl font-black text-[#0B2CF5] tracking-tight">
                 {servicio.nombre}
-              </h2>
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center border-2 border-[#0B2CF5]/20 text-[#0B2CF5] transition-transform duration-300 ${activoServicio === i ? 'rotate-180 bg-[#0B2CF5] text-white border-[#0B2CF5]' : ''}`}>
+              </span>
+              <div aria-hidden="true" className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center border-2 border-[#0B2CF5]/20 text-[#0B2CF5] transition-transform duration-300 ${activoServicio === i ? 'rotate-180 bg-[#0B2CF5] text-white border-[#0B2CF5]' : ''}`}>
                 <svg className="w-5 h-5 fill-none stroke-current stroke-3" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </div>
             </button>
+            </h3>
 
             {/* === Estudios dentro del servicio === */}
             <AnimatePresence>
               {activoServicio === i && (
                 <motion.div
+                  id={`prep-panel-${i}`}
+                  role="region"
+                  aria-labelledby={`prep-btn-${i}`}
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -694,7 +702,12 @@ Peso límite del paciente: 140 kg. Si el técnico o médico determinan que el pa
                     {servicio.estudios.map((est, j) => (
                       <div key={j} className="rounded-2xl border border-gray-100 overflow-hidden">
                         {/* === Botón desplegable === */}
+                        <h4>
                         <button
+                          type="button"
+                          id={`est-btn-${i}-${j}`}
+                          aria-expanded={activoEstudio === `${i}-${j}`}
+                          aria-controls={`est-panel-${i}-${j}`}
                           onClick={() =>
                             setActivoEstudio(
                               activoEstudio === `${i}-${j}` ? null : `${i}-${j}`
@@ -703,15 +716,19 @@ Peso límite del paciente: 140 kg. Si el técnico o médico determinan que el pa
                           className={`w-full text-left px-5 py-4 font-bold flex justify-between items-center transition-colors ${activoEstudio === `${i}-${j}` ? 'bg-[#F4F6FB] text-[#0B2CF5]' : 'text-[#505050] hover:bg-gray-50'}`}
                         >
                           <span className="text-[15px]">{est.titulo}</span>
-                          <span className={`text-xl transition-transform duration-300 ${activoEstudio === `${i}-${j}` ? 'rotate-45 text-[#0B2CF5]' : 'text-gray-500'}`}>
+                          <span aria-hidden="true" className={`text-xl transition-transform duration-300 ${activoEstudio === `${i}-${j}` ? 'rotate-45 text-[#0B2CF5]' : 'text-gray-600'}`}>
                             +
                           </span>
                         </button>
+                        </h4>
 
                         {/* === Contenido o PDF === */}
                         <AnimatePresence>
                           {activoEstudio === `${i}-${j}` && (
                             <motion.div
+                              id={`est-panel-${i}-${j}`}
+                              role="region"
+                              aria-labelledby={`est-btn-${i}-${j}`}
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: "auto", opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
@@ -729,7 +746,8 @@ Peso límite del paciente: 140 kg. Si el técnico o médico determinan que el pa
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#0B2CF5] hover:bg-[#0820bb] text-white font-black transition shadow-md hover:shadow-xl hover:-translate-y-1"
                                   >
-                                    📄 Descargar PDF
+                                    <span aria-hidden="true">📄</span> Descargar PDF
+                                    <span className="sr-only"> de preparación para {est.titulo} (se abre en una pestaña nueva)</span>
                                   </a>
                                 </div>
                               ) : (

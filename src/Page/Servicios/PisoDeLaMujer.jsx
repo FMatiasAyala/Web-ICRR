@@ -87,7 +87,7 @@ export default function PisoDeLaMujer() {
             </div>
 
             {/* Title */}
-            <h1 className="text-5xl font-black text-[#e379c7] mt-8 mb-4 tracking-tight">
+            <h1 className="text-5xl font-black text-[#B03A91] mt-8 mb-4 tracking-tight">
               Mujer
             </h1>
 
@@ -107,7 +107,7 @@ export default function PisoDeLaMujer() {
 
             {/* Section 1 */}
             <div className="w-full mb-8 flex flex-col items-center">
-              <div className="bg-[#e379c7] text-white font-bold rounded-full px-8 py-2 text-sm mb-3">
+              <div className="bg-[#e379c7] text-[#1e293b] font-bold rounded-full px-8 py-2 text-sm mb-3">
                 Piso de la Mujer
               </div>
               <p className="text-[#606060] text-sm font-medium leading-relaxed max-w-[280px]">
@@ -117,7 +117,7 @@ export default function PisoDeLaMujer() {
 
             {/* Section 2 */}
             <div className="w-full mb-8 flex flex-col items-center">
-              <div className="bg-[#e379c7] text-white font-bold rounded-full px-8 py-2 text-sm mb-3">
+              <div className="bg-[#e379c7] text-[#1e293b] font-bold rounded-full px-8 py-2 text-sm mb-3">
                 ¿Para qué sirve este chequeo?
               </div>
               <p className="text-[#606060] text-sm font-medium leading-relaxed max-w-[300px] text-center">
@@ -127,29 +127,29 @@ export default function PisoDeLaMujer() {
 
             {/* Section 3 */}
             <div className="w-full mb-10 flex flex-col items-center">
-              <div className="bg-[#e379c7] text-white font-bold rounded-full px-8 py-2 text-sm mb-3">
+              <div className="bg-[#e379c7] text-[#1e293b] font-bold rounded-full px-8 py-2 text-sm mb-3">
                 Estudios que puede incluir
               </div>
               <p className="text-[#707070] text-xs italic mb-2">Según indicación médica:</p>
               <ul className="text-[#606060] text-sm font-medium leading-relaxed text-center space-y-1">
                 <li className="flex items-start justify-center">
-                  <span className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
                   <span>Laboratorio de análisis clínicos completo</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
                   <span>Mamografía</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
                   <span>Ecografía ginecológica</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
                   <span>Ecografía mamaria</span>
                 </li>
                 <li className="flex items-start justify-center">
-                  <span className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
+                  <span aria-hidden="true" className="text-[#e379c7] mr-1.5 text-xl leading-none">•</span>
                   <span>Densitometría ósea</span>
                 </li>
               </ul>
@@ -158,7 +158,7 @@ export default function PisoDeLaMujer() {
             {/* CTA Button */}
             <Link
               to="/turnos"
-              className="w-full md:w-auto inline-flex items-center justify-center rounded-full bg-[#e379c7] text-white font-black px-12 py-4 text-lg shadow-[0_10px_20px_rgba(227,121,199,0.3)] hover:bg-[#d65eb5] transition-all hover:-translate-y-1 active:scale-95"
+              className="w-full md:w-auto inline-flex items-center justify-center rounded-full bg-[#e379c7] text-[#1e293b] font-black px-12 py-4 text-lg shadow-[0_10px_20px_rgba(227,121,199,0.3)] hover:bg-[#d65eb5] transition-all hover:-translate-y-1 active:scale-95"
             >
               QUIERO UN TURNO
             </Link>

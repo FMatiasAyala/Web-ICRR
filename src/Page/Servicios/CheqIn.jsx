@@ -61,7 +61,7 @@ export default function CheqIn() {
         <div className="absolute inset-0 z-0 pointer-events-none opacity-10 mix-blend-luminosity">
           <img
             src="/servicios/cheq-in-banner.jpg"
-            alt="fondo"
+            alt="" aria-hidden="true"
             className="w-full h-[600px] object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F4F6FB] opacity-100 h-[600px]" />
@@ -112,7 +112,7 @@ export default function CheqIn() {
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-[#001cf0] rounded-full flex items-center justify-center border-4 border-[#F4F6FB] shadow-lg">
                 <Check className="text-white w-10 h-10" strokeWidth={4} />
               </div>
-              <h3 className="text-4xl font-black text-[#001cf0] mt-6 mb-4 tracking-tight">General</h3>
+              <h2 className="text-4xl font-black text-[#001cf0] mt-6 mb-4 tracking-tight">General</h2>
               <div className="border-[2px] border-[#001cf0] rounded-full px-4 py-1 flex items-center justify-center mb-4">
                 <span className="text-[#001cf0] font-black tracking-tight text-lg">cheq</span>
                 <svg className="w-[16px] h-[16px] text-[#001cf0] mx-0.5 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
@@ -132,22 +132,22 @@ export default function CheqIn() {
                 <div className="w-full mb-6 flex flex-col items-center">
                   <div className="bg-[#001cf0] text-white font-bold rounded-full px-6 py-1.5 text-xs mb-2">¿Para quién está pensado?</div>
                   <ul className="text-[#606060] text-xs font-medium leading-relaxed max-w-[300px] text-left space-y-1">
-                    <li className="flex items-start"><span className="text-[#001cf0] mr-2">•</span><span>Personas que desean conocer su estado de salud actual.</span></li>
-                    <li className="flex items-start"><span className="text-[#001cf0] mr-2">•</span><span>Personas que buscan realizar un control preventivo completo.</span></li>
+                    <li className="flex items-start"><span aria-hidden="true" className="text-[#001cf0] mr-2">•</span><span>Personas que desean conocer su estado de salud actual.</span></li>
+                    <li className="flex items-start"><span aria-hidden="true" className="text-[#001cf0] mr-2">•</span><span>Personas que buscan realizar un control preventivo completo.</span></li>
                   </ul>
                 </div>
                 <div className="w-full mb-8 flex flex-col items-center">
                   <div className="bg-[#001cf0] text-white font-bold rounded-full px-6 py-1.5 text-xs mb-2">Estudios que puede incluir</div>
                   <ul className="text-[#606060] text-xs font-medium leading-relaxed text-left space-y-1">
-                    <li className="flex items-start"><span className="text-[#001cf0] mr-2">•</span><span>Laboratorio completo</span></li>
-                    <li className="flex items-start"><span className="text-[#001cf0] mr-2">•</span><span>Ecocardiograma Doppler</span></li>
-                    <li className="flex items-start"><span className="text-[#001cf0] mr-2">•</span><span>Eco Doppler vasos cuello</span></li>
-                    <li className="flex items-start"><span className="text-[#001cf0] mr-2">•</span><span>Ergometría computarizada</span></li>
-                    <li className="flex items-start"><span className="text-[#001cf0] mr-2">•</span><span>TAC tórax sin contraste</span></li>
+                    <li className="flex items-start"><span aria-hidden="true" className="text-[#001cf0] mr-2">•</span><span>Laboratorio completo</span></li>
+                    <li className="flex items-start"><span aria-hidden="true" className="text-[#001cf0] mr-2">•</span><span>Ecocardiograma Doppler</span></li>
+                    <li className="flex items-start"><span aria-hidden="true" className="text-[#001cf0] mr-2">•</span><span>Eco Doppler vasos cuello</span></li>
+                    <li className="flex items-start"><span aria-hidden="true" className="text-[#001cf0] mr-2">•</span><span>Ergometría computarizada</span></li>
+                    <li className="flex items-start"><span aria-hidden="true" className="text-[#001cf0] mr-2">•</span><span>TAC tórax sin contraste</span></li>
                   </ul>
                 </div>
               </div>
-              <Link to="/servicios/cheq-in-general" className="w-full rounded-full bg-[#001cf0] text-white font-black px-6 py-3 text-sm shadow hover:bg-blue-800 transition-all mt-auto uppercase">VER DETALLE</Link>
+              <Link to="/servicios/cheq-in-general" className="w-full rounded-full bg-[#001cf0] text-white font-black px-6 py-3 text-sm shadow hover:bg-blue-800 transition-all mt-auto uppercase">VER DETALLE<span className="sr-only"> de CHEQ-IN General</span></Link>
             </motion.div>
 
             {/* Tarjeta Cardio */}
@@ -161,7 +161,7 @@ export default function CheqIn() {
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-[#D93F4A] rounded-full flex items-center justify-center border-4 border-[#F4F6FB] shadow-lg">
                 <HeartPulse className="text-white w-10 h-10" strokeWidth={2.5} />
               </div>
-              <h3 className="text-4xl font-black text-[#D93F4A] mt-6 mb-4 tracking-tight">Cardio</h3>
+              <h2 className="text-4xl font-black text-[#D93F4A] mt-6 mb-4 tracking-tight">Cardio</h2>
               <div className="border-[2px] border-[#D93F4A] rounded-full px-4 py-1 flex items-center justify-center mb-4">
                 <span className="text-[#001cf0] font-black tracking-tight text-lg">cheq</span>
                 <svg className="w-[16px] h-[16px] text-[#001cf0] mx-0.5 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
@@ -175,11 +175,11 @@ export default function CheqIn() {
 
               <div className="w-full flex-grow flex flex-col items-center">
                 <div className="w-full mb-6 flex flex-col items-center">
-                  <div className="bg-[#D93F4A] text-white font-bold rounded-full px-6 py-1.5 text-xs mb-2">Evaluación integral</div>
+                  <div className="bg-[#C03440] text-white font-bold rounded-full px-6 py-1.5 text-xs mb-2">Evaluación integral</div>
                   <p className="text-[#606060] text-xs font-medium leading-relaxed max-w-[280px]">Una evaluación completa del corazón y el sistema cardiovascular guiada por indicación médica.</p>
                 </div>
                 <div className="w-full mb-6 flex flex-col items-center">
-                  <div className="bg-[#D93F4A] text-white font-bold rounded-full px-6 py-1.5 text-xs mb-2">¿Para quién está pensado?</div>
+                  <div className="bg-[#C03440] text-white font-bold rounded-full px-6 py-1.5 text-xs mb-2">¿Para quién está pensado?</div>
                   <ul className="text-[#606060] text-xs font-medium leading-relaxed text-center space-y-1">
                     <li>Querés conocer tu salud cardiovascular</li>
                     <li>Tenés factores de riesgo</li>
@@ -187,7 +187,7 @@ export default function CheqIn() {
                   </ul>
                 </div>
                 <div className="w-full mb-8 flex flex-col items-center">
-                  <div className="bg-[#D93F4A] text-white font-bold rounded-full px-6 py-1.5 text-xs mb-2">Estudios que puede incluir</div>
+                  <div className="bg-[#C03440] text-white font-bold rounded-full px-6 py-1.5 text-xs mb-2">Estudios que puede incluir</div>
                   <ul className="text-[#606060] text-xs font-medium leading-relaxed text-center space-y-1">
                     <li>Laboratorio completo</li>
                     <li>Electrocardiograma / Ecocardiograma</li>
@@ -197,7 +197,7 @@ export default function CheqIn() {
                   </ul>
                 </div>
               </div>
-              <Link to="/servicios/cheq-in-cardio" className="w-full rounded-full bg-[#D93F4A] text-white font-black px-6 py-3 text-sm shadow hover:bg-[#c03440] transition-all mt-auto uppercase">VER DETALLE</Link>
+              <Link to="/servicios/cheq-in-cardio" className="w-full rounded-full bg-[#C03440] text-white font-black px-6 py-3 text-sm shadow hover:bg-[#A82C36] transition-all mt-auto uppercase">VER DETALLE<span className="sr-only"> de CHEQ-IN Cardio</span></Link>
             </motion.div>
 
             {/* Tarjeta Óseo */}
@@ -211,7 +211,7 @@ export default function CheqIn() {
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-[#E8BC3D] rounded-full flex items-center justify-center border-4 border-[#F4F6FB] shadow-lg">
                 <Bone className="text-white w-10 h-10" strokeWidth={2.5} />
               </div>
-              <h3 className="text-4xl font-black text-[#E8BC3D] mt-6 mb-4 tracking-tight">Óseo</h3>
+              <h2 className="text-4xl font-black text-[#8F6B00] mt-6 mb-4 tracking-tight">Óseo</h2>
               <div className="border-[2px] border-[#E8BC3D] rounded-full px-4 py-1 flex items-center justify-center mb-4">
                 <span className="text-[#001cf0] font-black tracking-tight text-lg">cheq</span>
                 <svg className="w-[16px] h-[16px] text-[#001cf0] mx-0.5 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
@@ -225,11 +225,11 @@ export default function CheqIn() {
 
               <div className="w-full flex-grow flex flex-col items-center">
                 <div className="w-full mb-6 flex flex-col items-center">
-                  <div className="bg-[#E8BC3D] text-[#505050] font-black rounded-full px-6 py-1.5 text-xs mb-2">Evaluación integral</div>
+                  <div className="bg-[#E8BC3D] text-[#1e293b] font-black rounded-full px-6 py-1.5 text-xs mb-2">Evaluación integral</div>
                   <p className="text-[#606060] text-xs font-medium leading-relaxed max-w-[280px]">La salud ósea es clave para mantener movilidad, fuerza y calidad de vida a lo largo del tiempo.</p>
                 </div>
                 <div className="w-full mb-6 flex flex-col items-center">
-                  <div className="bg-[#E8BC3D] text-[#505050] font-black rounded-full px-6 py-1.5 text-xs mb-2">¿Para quién está pensado?</div>
+                  <div className="bg-[#E8BC3D] text-[#1e293b] font-black rounded-full px-6 py-1.5 text-xs mb-2">¿Para quién está pensado?</div>
                   <ul className="text-[#606060] text-xs font-medium leading-relaxed text-center space-y-1">
                     <li>Mayores de 50 años / Menopausia</li>
                     <li>Sedentarismo o mala nutrición</li>
@@ -237,14 +237,14 @@ export default function CheqIn() {
                   </ul>
                 </div>
                 <div className="w-full mb-8 flex flex-col items-center">
-                  <div className="bg-[#E8BC3D] text-[#505050] font-black rounded-full px-6 py-1.5 text-xs mb-2">Estudios que puede incluir</div>
+                  <div className="bg-[#E8BC3D] text-[#1e293b] font-black rounded-full px-6 py-1.5 text-xs mb-2">Estudios que puede incluir</div>
                   <ul className="text-[#606060] text-xs font-medium leading-relaxed text-center space-y-1">
                     <li>Densitometría ósea (columna y caderas)</li>
                     <li>Laboratorio completo</li>
                   </ul>
                 </div>
               </div>
-              <Link to="/servicios/cheq-in-oseo" className="w-full rounded-full bg-[#E8BC3D] text-white font-black px-6 py-3 text-sm shadow hover:bg-[#d4a82b] transition-all mt-auto uppercase">VER DETALLE</Link>
+              <Link to="/servicios/cheq-in-oseo" className="w-full rounded-full bg-[#E8BC3D] text-[#1e293b] font-black px-6 py-3 text-sm shadow hover:bg-[#d4a82b] transition-all mt-auto uppercase">VER DETALLE<span className="sr-only"> de CHEQ-IN Óseo</span></Link>
             </motion.div>
 
           </div>
@@ -265,9 +265,9 @@ export default function CheqIn() {
                 <CalendarDays className="w-12 h-12 text-white" />
               </div>
               <div className="max-w-xl">
-                <h3 className="text-3xl md:text-4xl font-black mb-4 leading-tight tracking-tight">
+                <h2 className="text-3xl md:text-4xl font-black mb-4 leading-tight tracking-tight">
                   Conocé tu estado de salud hoy
-                </h3>
+                </h2>
                 <p className="text-white/80 font-medium text-lg">
                   Reservá tu turno para cualquiera de los programas CHEQ-IN y recibí tu evaluación médica completa.
                 </p>
@@ -284,10 +284,10 @@ export default function CheqIn() {
 
           {/* MAPA */}
           <div className="bg-white rounded-[3.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.05)] p-10 md:p-20 border border-gray-50">
-            <h3 className="text-3xl md:text-5xl font-black text-[#0B2CF5] mb-12 text-center tracking-tight flex items-center justify-center gap-4">
+            <h2 className="text-3xl md:text-5xl font-black text-[#0B2CF5] mb-12 text-center tracking-tight flex items-center justify-center gap-4">
               <MapPin className="w-10 h-10" />
               ¿Dónde encontrarnos?
-            </h3>
+            </h2>
             <div className="rounded-[2.5rem] overflow-hidden shadow-2xl h-[500px] border border-gray-100">
               <iframe
                 title="Mapa Sede Central"

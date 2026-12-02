@@ -139,7 +139,7 @@ export default function PracticasMedicas() {
         <div className="absolute inset-0 z-0 pointer-events-none opacity-10 mix-blend-luminosity">
           <img
             src="/servicios/PM.png"
-            alt="fondo"
+            alt="" aria-hidden="true"
             className="w-full h-[600px] object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F4F6FB] opacity-100 h-[600px]" />
@@ -255,17 +255,26 @@ export default function PracticasMedicas() {
             {/* 🔍 BUSCADOR */}
             <div className="flex justify-center mb-20">
               <div className="relative group w-full max-w-xl">
-                <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-300 group-focus-within:text-[#0B2CF5] transition-colors" />
+                <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-500 group-focus-within:text-[#0B2CF5] transition-colors" aria-hidden="true" />
+                <label htmlFor="buscar-plantel" className="sr-only">Buscar profesional o especialidad</label>
                 <input
-                  type="text"
+                  id="buscar-plantel"
+                  type="search"
                   placeholder="Buscar profesional o especialidad..."
                   value={busqueda}
                   onChange={(e) => setBusqueda(e.target.value)}
-                  className="w-full pl-16 pr-8 py-5 rounded-full border border-gray-100 bg-white text-[#505050] font-medium focus:outline-none focus:ring-4 focus:ring-[#0B2CF5]/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-lg transition-all"
+                  className="w-full pl-16 pr-8 py-5 rounded-full border border-gray-100 bg-white text-[#505050] font-medium focus:outline-none focus:ring-4 focus:ring-[#0B2CF5]/40 focus:border-[#0B2CF5] shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-lg transition-all"
                 />
               </div>
             </div>
 
+            <p className="sr-only" role="status" aria-live="polite">
+              {busqueda &&
+                `${Object.entries(plantel).filter(([area, medicos]) =>
+                  area.toLowerCase().includes(busqueda.toLowerCase()) ||
+                  medicos.some((m) => m.toLowerCase().includes(busqueda.toLowerCase()))
+                ).length} especialidades encontradas`}
+            </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {Object.entries(plantel)
                 .filter(([area, medicos]) =>
@@ -284,7 +293,7 @@ export default function PracticasMedicas() {
                     className="bg-white rounded-[2.5rem] p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-50 hover:shadow-xl transition-all duration-500"
                   >
                     <div className="flex items-center gap-4 mb-6 pt-2 border-b border-gray-50 pb-6">
-                       <User className="text-[#0B2CF5] w-6 h-6" />
+                       <User className="text-[#0B2CF5] w-6 h-6" aria-hidden="true" />
                        <h4 className="text-2xl font-black text-[#0B2CF5] tracking-tight">
                         {area}
                       </h4>
@@ -292,7 +301,7 @@ export default function PracticasMedicas() {
                     <ul className="text-[#505050] font-medium text-[16px] space-y-4">
                       {medicos.map((m, idx) => (
                         <li key={idx} className="flex items-center gap-3">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0B2CF5]/40" />
+                          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#0B2CF5]/40" />
                           <span>{m}</span>
                         </li>
                       ))}
@@ -306,7 +315,7 @@ export default function PracticasMedicas() {
               medicos.some((m) => m.toLowerCase().includes(busqueda.toLowerCase()))
             ).length === 0 && (
                 <div className="text-center py-20">
-                   <p className="text-2xl text-gray-400 font-medium">
+                   <p className="text-2xl text-gray-600 font-medium">
                     No se encontraron resultados para "{busqueda}".
                   </p>
                 </div>
